@@ -66,6 +66,17 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(cli.main(["query", "bastion", "--db", str(db)]), 0)
         self.assertEqual(cli.main(["query", "bastion", "--db", str(db), "--top", "0"]), 2)
 
+    def test_empty_notes_directory(self):
+        notes = self.root / "empty"
+        notes.mkdir()
+        db = self.root / "empty.db"
+        self.assertEqual(cli.main(["build", str(notes), "--db", str(db)]), 0)
+        self.assertEqual(cli.main(["query", "bastion", "--db", str(db)]), 0)
+
+    def test_missing_notes_directory(self):
+        db = self.root / "missing.db"
+        self.assertEqual(cli.main(["build", str(self.root / "nope"), "--db", str(db)]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
